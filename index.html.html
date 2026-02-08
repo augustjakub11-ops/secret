@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #5a0b0d;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 8px solid #ff5e8e;
+        }
+        
+        .heart-bg {
+            position: absolute;
+            font-size: 300px;
+            color: rgba(255, 94, 142, 0.1);
+            z-index: 0;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: #ff5e8e;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: #5a0b0d;
+        }
+        
+        .question {
+            font-size: 2.2rem;
+            margin: 40px 0;
+            color: #ff2e63;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 50px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 20px 50px;
+            font-size: 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(to right, #ff2e63, #ff5e8e);
+            color: white;
+        }
+        
+        .yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 46, 99, 0.4);
+        }
+        
+        .yes-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .no-btn {
+            background: linear-gradient(to right, #cccccc, #aaaaaa);
+            color: #666666;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .no-btn:hover {
+            background: linear-gradient(to right, #bbbbbb, #999999);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .no-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .no-btn::after {
+            content: "Think twice before clicking!";
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+        }
+        
+        .no-btn:hover::after {
+            opacity: 1;
+        }
+        
+        .go-back-btn {
+            background: linear-gradient(to right, #4a90e2, #2c6cb0);
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px auto 0;
+        }
+        
+        .go-back-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(44, 108, 176, 0.4);
+        }
+        
+        .message-container {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #fff5f7, #ffe8ec);
+            border-radius: 15px;
+            border: 3px dashed #ff5e8e;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .error-container {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #ffeaea, #ffd6d6);
+            border-radius: 15px;
+            border: 3px dashed #ff5e5e;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        
+        .message {
+            font-size: 2rem;
+            color: #ff2e63;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            padding: 20px;
+            font-style: italic;
+        }
+        
+        .error-message {
+            font-size: 1.8rem;
+            color: #ff2e2e;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            min-height: 80px;
+        }
+        
+        .hearts {
+            font-size: 2.5rem;
+            color: #ff2e63;
+            margin-top: 10px;
+            letter-spacing: 10px;
+        }
+        
+        .sad-face {
+            font-size: 3rem;
+            color: #ff2e2e;
+            margin: 15px 0;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #5a0b0d;
+            font-size: 1.2rem;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes heartBeat {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .question {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.5rem;
+            }
+            
+            .heart-bg {
+                font-size: 200px;
+            }
+            
+            .message {
+                font-size: 1.6rem;
+            }
+            
+            .error-message {
+                font-size: 1.5rem;
+            }
+            
+            .go-back-btn {
+                padding: 12px 25px;
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.5rem;
+            }
+            
+            .buttons {
+                gap: 15px;
+            }
+            
+            .btn {
+                padding: 15px 25px;
+                font-size: 1.2rem;
+            }
+            
+            .message {
+                font-size: 1.4rem;
+                padding: 15px;
+            }
+            
+            .error-message {
+                font-size: 1.3rem;
+            }
+            
+            .go-back-btn {
+                padding: 10px 20px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="heart-bg">
+            <i class="fas fa-heart"></i>
+        </div>
+        
+        <div class="content">
+            <h1>Happy Valentine's Day!</h1>
+            <p class="subtitle">You make my heart skip a beat every single day ❤️</p>
+            
+            <div class="question">Will you be my Valentine?</div>
+            
+            <div class="buttons" id="buttonsContainer">
+                <button class="btn yes-btn" id="yesBtn">
+                    <i class="fas fa-heart"></i> YES!
+                </button>
+                
+                <button class="btn no-btn" id="noBtn">
+                    <i class="fas fa-times-circle"></i> No
+                </button>
+            </div>
+            
+            <div class="message-container" id="messageContainer">
+                <p class="message" id="valentineMessage">
+                    I'm really glad we met. Happy Valentine's Day to my favorite person to talk to. 💌
+                </p>
+                <div class="hearts">❤️ ❤️ ❤️</div>
+            </div>
+            
+            <div class="error-container" id="errorContainer">
+                <div class="sad-face" id="sadFace">😢</div>
+                <p class="error-message" id="errorMessage"></p>
+                <button class="go-back-btn" id="goBackBtn">
+                    <i class="fas fa-arrow-left"></i> Go Back
+                </button>
+            </div>
+            
+            <div class="footer">
+                Made with <i class="fas fa-heart" style="color: #ff2e63;"></i> for my special Valentine
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const messageContainer = document.getElementById('messageContainer');
+        const errorContainer = document.getElementById('errorContainer');
+        const errorMessage = document.getElementById('errorMessage');
+        const sadFace = document.getElementById('sadFace');
+        const goBackBtn = document.getElementById('goBackBtn');
+        const buttonsContainer = document.getElementById('buttonsContainer');
+        
+        // The one and only message
+        const specialMessage = "I'm really glad we met. Happy Valentine's Day to my favorite person to talk to. 💌";
+        
+        // Error messages for "No" button
+        const errorMessages = [
+            "That's not the right answer! 😢 Please reconsider!",
+            "Are you sure about that? I think you meant to click 'YES!' 😉",
+            "Oops! That's not what I was hoping to hear...",
+            "Wait, let me ask again... Did you mean 'YES' instead?",
+            "My heart just skipped a beat... but not in a good way! Please click 'YES!'",
+            "I think there might be a misunderstanding here! Try the other button!",
+            "That answer doesn't compute in my heart! Let's try again! ❤️"
+        ];
+        
+        // Sad faces for "No" button
+        const sadFaces = ["😢", "😞", "😭", "😔", "🥺", "😟", "😥"];
+        
+        let errorClickCount = 0;
+        let yesClicked = false;
+        
+        // Function to show the special message
+        function showSpecialMessage() {
+            // Hide error container if it's showing
+            errorContainer.style.display = 'none';
+            errorContainer.style.opacity = '0';
+            
+            // Show the message container
+            messageContainer.style.display = 'block';
+            
+            // Animate the message container appearance
+            setTimeout(() => {
+                messageContainer.style.opacity = '1';
+                messageContainer.style.transform = 'translateY(0)';
+                
+                // Add a subtle floating animation
+                messageContainer.style.animation = 'float 3s ease-in-out infinite';
+                
+                // Disable the YES button after clicking
+                yesBtn.disabled = true;
+                yesBtn.style.opacity = '0.8';
+                yesBtn.style.cursor = 'default';
+                yesBtn.innerHTML = '<i class="fas fa-heart"></i> THANK YOU!';
+                yesBtn.style.animation = 'pulse 1s infinite';
+                
+                // Hide the buttons
+                buttonsContainer.style.display = 'none';
+            }, 10);
+            
+            // Add floating hearts to the background
+            addFloatingHearts();
+        }
+        
+        // Function to show error message for "No" button
+        function showErrorMessage() {
+            // Hide message container if it's showing
+            messageContainer.style.display = 'none';
+            messageContainer.style.opacity = '0';
+            
+            // Show the error container
+            errorContainer.style.display = 'block';
+            
+            // Set random error message and sad face
+            errorMessage.textContent = errorMessages[errorClickCount % errorMessages.length];
+            sadFace.textContent = sadFaces[errorClickCount % sadFaces.length];
+            
+            // Animate the error container appearance
+            setTimeout(() => {
+                errorContainer.style.opacity = '1';
+                errorContainer.style.transform = 'translateY(0)';
+                
+                // Add shake animation to the sad face
+                sadFace.style.animation = 'shake 0.5s ease-in-out';
+                
+                // Remove shake animation after it completes
+                setTimeout(() => {
+                    sadFace.style.animation = '';
+                }, 500);
+                
+                // Hide the buttons
+                buttonsContainer.style.display = 'none';
+            }, 10);
+            
+            // Increment error click count
+            errorClickCount++;
+            
+            // Add floating broken hearts to the background
+            addBrokenHearts();
+        }
+        
+        // Function to go back to main screen
+        function goBackToMain() {
+            // Hide error container
+            errorContainer.style.display = 'none';
+            errorContainer.style.opacity = '0';
+            
+            // Show the buttons again
+            buttonsContainer.style.display = 'flex';
+            
+            // Reset button states if YES hasn't been clicked yet
+            if (!yesClicked) {
+                yesBtn.disabled = false;
+                yesBtn.style.opacity = '1';
+                yesBtn.style.cursor = 'pointer';
+                yesBtn.innerHTML = '<i class="fas fa-heart"></i> YES!';
+                yesBtn.style.animation = '';
+            }
+        }
+        
+        // Function to add floating hearts animation
+        function addFloatingHearts() {
+            const heartColors = ['#ff2e63', '#ff5e8e', '#ffafbd', '#ff8fab'];
+            
+            for (let i = 0; i < 10; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                heart.style.position = 'absolute';
+                heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                heart.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = '100%';
+                heart.style.opacity = '0.8';
+                heart.style.zIndex = '0';
+                heart.style.pointerEvents = 'none';
+                
+                document.querySelector('.container').appendChild(heart);
+                
+                // Animate the heart floating up
+                const duration = Math.random() * 3 + 2;
+                const endX = Math.random() * 100 - 50;
+                
+                heart.animate([
+                    { 
+                        transform: 'translateY(0) translateX(0) rotate(0deg)',
+                        opacity: 0.8
+                    },
+                    { 
+                        transform: `translateY(-100vh) translateX(${endX}px) rotate(${360}deg)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: duration * 1000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Remove heart after animation completes
+                setTimeout(() => {
+                    if (heart.parentNode) {
+                        heart.parentNode.removeChild(heart);
+                    }
+                }, duration * 1000);
+            }
+        }
+        
+        // Function to add floating broken hearts animation
+        function addBrokenHearts() {
+            for (let i = 0; i < 5; i++) {
+                const brokenHeart = document.createElement('div');
+                brokenHeart.innerHTML = '<i class="fas fa-heart-broken"></i>';
+                brokenHeart.style.position = 'absolute';
+                brokenHeart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                brokenHeart.style.color = '#ff5e5e';
+                brokenHeart.style.left = Math.random() * 100 + '%';
+                brokenHeart.style.top = '100%';
+                brokenHeart.style.opacity = '0.8';
+                brokenHeart.style.zIndex = '0';
+                brokenHeart.style.pointerEvents = 'none';
+                
+                document.querySelector('.container').appendChild(brokenHeart);
+                
+                // Animate the broken heart falling down
+                const duration = Math.random() * 2 + 1;
+                const endX = Math.random() * 100 - 50;
+                
+                brokenHeart.animate([
+                    { 
+                        transform: 'translateY(0) translateX(0) rotate(0deg)',
+                        opacity: 0.8
+                    },
+                    { 
+                        transform: `translateY(100vh) translateX(${endX}px) rotate(${180}deg)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: duration * 1000,
+                    easing: 'cubic-bezier(0.55, 0.085, 0.68, 0.53)'
+                });
+                
+                // Remove broken heart after animation completes
+                setTimeout(() => {
+                    if (brokenHeart.parentNode) {
+                        brokenHeart.parentNode.removeChild(brokenHeart);
+                    }
+                }, duration * 1000);
+            }
+        }
+        
+        // Add click event to the YES button
+        yesBtn.addEventListener('click', function() {
+            if (!yesClicked) {
+                yesClicked = true;
+                showSpecialMessage();
+                
+                // Make the YES button pulse
+                yesBtn.style.animation = 'pulse 0.5s';
+                
+                // Remove pulse animation after it completes
+                setTimeout(() => {
+                    yesBtn.style.animation = 'pulse 1s infinite';
+                }, 500);
+            }
+        });
+        
+        // Add click event to the NO button
+        noBtn.addEventListener('click', function() {
+            if (!yesClicked) {
+                // Show error message
+                showErrorMessage();
+                
+                // Make the no button shake
+                noBtn.style.animation = 'shake 0.5s';
+                
+                // Remove shake animation after it completes
+                setTimeout(() => {
+                    noBtn.style.animation = '';
+                }, 500);
+            }
+        });
+        
+        // Add click event to the Go Back button
+        goBackBtn.addEventListener('click', function() {
+            goBackToMain();
+            
+            // Make the go back button pulse
+            goBackBtn.style.animation = 'pulse 0.5s';
+            
+            // Remove pulse animation after it completes
+            setTimeout(() => {
+                goBackBtn.style.animation = '';
+            }, 500);
+        });
+        
+        // Add a subtle animation to the YES button on hover
+        yesBtn.addEventListener('mouseenter', function() {
+            if (!yesClicked) {
+                yesBtn.style.transform = 'scale(1.05)';
+            }
+        });
+        
+        yesBtn.addEventListener('mouseleave', function() {
+            yesBtn.style.transform = 'scale(1)';
+        });
+        
+        // Add floating hearts on page load
+        window.addEventListener('load', function() {
+            // Add a few hearts immediately
+            setTimeout(addFloatingHearts, 500);
+            setTimeout(addFloatingHearts, 1500);
+            setTimeout(addFloatingHearts, 2500);
+            
+            // Continue adding hearts periodically
+            setInterval(addFloatingHearts, 5000);
+        });
+    </script>
+</body>
+</html>
